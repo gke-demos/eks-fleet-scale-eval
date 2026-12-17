@@ -1,0 +1,573 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: settlement-api
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: settlement-api
+  template:
+    metadata:
+      labels:
+        app: settlement-api
+    spec:
+      serviceAccountName: settlement-api
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/settlement-api:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-004
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-004
+  template:
+    metadata:
+      labels:
+        app: payments-svc-004
+    spec:
+      serviceAccountName: payments-svc-04
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-004:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-007
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-007
+  template:
+    metadata:
+      labels:
+        app: payments-svc-007
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-007:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-010
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-010
+  template:
+    metadata:
+      labels:
+        app: payments-svc-010
+    spec:
+      containers:
+        - name: app
+          image: 222222222222.dkr.ecr.us-east-1.amazonaws.com/shared/auth-proxy:2.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-013
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-013
+  template:
+    metadata:
+      labels:
+        app: payments-svc-013
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-013:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-016
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-016
+  template:
+    metadata:
+      labels:
+        app: payments-svc-016
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-016:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-019
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-019
+  template:
+    metadata:
+      labels:
+        app: payments-svc-019
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-019@sha256:c85f503a272590a78a0891537ac7c75af582f1064ba96dac8989100abe64ffea
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-022
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-022
+  template:
+    metadata:
+      labels:
+        app: payments-svc-022
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-022:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-025
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-025
+  template:
+    metadata:
+      labels:
+        app: payments-svc-025
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-025:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-028
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-028
+  template:
+    metadata:
+      labels:
+        app: payments-svc-028
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-028:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-031
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-031
+  template:
+    metadata:
+      labels:
+        app: payments-svc-031
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-031:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-034
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-034
+  template:
+    metadata:
+      labels:
+        app: payments-svc-034
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-034:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-037
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-037
+  template:
+    metadata:
+      labels:
+        app: payments-svc-037
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-037:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-040
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-040
+  template:
+    metadata:
+      labels:
+        app: payments-svc-040
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-040:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-043
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-043
+  template:
+    metadata:
+      labels:
+        app: payments-svc-043
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-043:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-046
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-046
+  template:
+    metadata:
+      labels:
+        app: payments-svc-046
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-046:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-049
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-049
+  template:
+    metadata:
+      labels:
+        app: payments-svc-049
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-049:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-052
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-052
+  template:
+    metadata:
+      labels:
+        app: payments-svc-052
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-052:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-055
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-055
+  template:
+    metadata:
+      labels:
+        app: payments-svc-055
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-055:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-058
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-058
+  template:
+    metadata:
+      labels:
+        app: payments-svc-058
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-058:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-061
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-061
+  template:
+    metadata:
+      labels:
+        app: payments-svc-061
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-061:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-svc-064
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments-svc-064
+  template:
+    metadata:
+      labels:
+        app: payments-svc-064
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/payments-svc-064:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+

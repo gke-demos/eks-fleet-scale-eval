@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: search-kernel-tuner
+  namespace: search-system
+spec:
+  selector:
+    matchLabels:
+      app: search-kernel-tuner
+  template:
+    metadata:
+      labels:
+        app: search-kernel-tuner
+    spec:
+      hostNetwork: true
+      hostPID: true
+      containers:
+        - name: tuner
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/search/kernel-tuner:1.0.2
+          securityContext:
+            privileged: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: opensearch-data
+  namespace: search-system
+spec:
+  serviceName: opensearch-data
+  replicas: 3
+  selector:
+    matchLabels:
+      app: opensearch-data
+  template:
+    metadata:
+      labels:
+        app: opensearch-data
+    spec:
+      containers:
+        - name: opensearch
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/search/opensearch-node:2.13.0
+          resources:
+            requests:
+              cpu: 1000m
+              memory: 4Gi
+          volumeMounts:
+            - name: cache
+              mountPath: /var/lib/opensearch-cache
+      volumes:
+        - name: cache
+          hostPath:
+            path: /var/lib/opensearch-cache
+            type: DirectoryOrCreate
+

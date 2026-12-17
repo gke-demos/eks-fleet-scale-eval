@@ -1,0 +1,107 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: search-system-data-01
+  namespace: search-system
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: gp3
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: indexing-data-02
+  namespace: indexing
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: gp3
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: suggest-data-03
+  namespace: suggest
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: gp3
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: search-system-data-04
+  namespace: search-system
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: gp3
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: search-system-shared-efs
+  namespace: search-system
+spec:
+  accessModes: [ReadWriteMany]
+  storageClassName: efs-sc
+  resources:
+    requests:
+      storage: 250Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: search-system-premium-01
+  namespace: search-system
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: search-gp3-fast
+  resources:
+    requests:
+      storage: 200Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: indexing-premium-02
+  namespace: indexing
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: search-gp3-fast
+  resources:
+    requests:
+      storage: 200Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: suggest-premium-03
+  namespace: suggest
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: search-gp3-fast
+  resources:
+    requests:
+      storage: 200Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: search-system-premium-04
+  namespace: search-system
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: search-gp3-fast
+  resources:
+    requests:
+      storage: 200Gi

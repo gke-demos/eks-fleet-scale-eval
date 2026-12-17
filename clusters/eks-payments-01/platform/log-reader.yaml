@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: node-log-reader
+  namespace: payments
+spec:
+  selector:
+    matchLabels:
+      app: node-log-reader
+  template:
+    metadata:
+      labels:
+        app: node-log-reader
+    spec:
+      containers:
+        - name: reader
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/platform/log-reader:1.5.0
+          securityContext:
+            runAsNonRoot: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - name: varlog
+              mountPath: /var/log/pods
+              readOnly: true
+      volumes:
+        - name: varlog
+          hostPath:
+            path: /var/log/pods
+            type: Directory

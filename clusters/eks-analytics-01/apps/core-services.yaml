@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: flb-shipper
+  namespace: analytics
+spec:
+  selector:
+    matchLabels:
+      app: flb-shipper
+  template:
+    metadata:
+      labels:
+        app: flb-shipper
+    spec:
+      containers:
+        - name: flb
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/analytics/flb-shipper:2.32.2
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - name: chk
+              mountPath: /var/log/flb-checkpoints
+              readOnly: false
+      volumes:
+        - name: chk
+          hostPath:
+            path: /var/log/flb-checkpoints
+            type: DirectoryOrCreate
+
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: feature-store
+  namespace: ml-features
+spec:
+  serviceName: feature-store
+  replicas: 3
+  selector:
+    matchLabels:
+      app: feature-store
+  template:
+    metadata:
+      labels:
+        app: feature-store
+    spec:
+      containers:
+        - name: store
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/analytics/feature-store:2.1.0
+          resources:
+            requests:
+              cpu: 500m
+              memory: 2Gi
+          volumeMounts:
+            - name: scratch
+              mountPath: /mnt/nvme-scratch
+            - name: data
+              mountPath: /var/lib/features
+      volumes:
+        - name: scratch
+          hostPath:
+            path: /mnt/nvme-scratch
+            type: DirectoryOrCreate
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: analytics-gp3-retain
+        resources:
+          requests:
+            storage: 500Gi
+

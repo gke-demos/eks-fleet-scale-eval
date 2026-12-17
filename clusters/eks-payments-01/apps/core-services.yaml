@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: syslog-bridge
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: syslog-bridge
+  template:
+    metadata:
+      labels:
+        app: syslog-bridge
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/payments/syslog-bridge:1.2.0
+          ports:
+            - containerPort: 8080
+              hostPort: 5514
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: ledger-store
+  namespace: payments
+spec:
+  serviceName: ledger-store
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ledger-store
+  template:
+    metadata:
+      labels:
+        app: ledger-store
+    spec:
+      containers:
+        - name: ledger
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/payments/ledger-store:4.0.1
+          resources:
+            requests:
+              cpu: 500m
+              memory: 2Gi
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/ledger
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: ledger-io2-enc
+        resources:
+          requests:
+            storage: 200Gi
+

@@ -1,0 +1,573 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-orchestrator
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: checkout-orchestrator
+  template:
+    metadata:
+      labels:
+        app: checkout-orchestrator
+    spec:
+      serviceAccountName: checkout-orchestrator
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/checkout-orchestrator:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-004
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-004
+  template:
+    metadata:
+      labels:
+        app: orders-svc-004
+    spec:
+      serviceAccountName: orders-svc-04
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-004:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-007
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-007
+  template:
+    metadata:
+      labels:
+        app: orders-svc-007
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-007@sha256:17195bcbedd63cfb4706a65af1a042d9df3912a537bc5f92959804811b05c3a3
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-010
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-010
+  template:
+    metadata:
+      labels:
+        app: orders-svc-010
+    spec:
+      containers:
+        - name: app
+          image: 222222222222.dkr.ecr.us-east-1.amazonaws.com/shared/auth-proxy:2.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-013
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-013
+  template:
+    metadata:
+      labels:
+        app: orders-svc-013
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-013:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-016
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-016
+  template:
+    metadata:
+      labels:
+        app: orders-svc-016
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-016:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-019
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-019
+  template:
+    metadata:
+      labels:
+        app: orders-svc-019
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-019:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-022
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-022
+  template:
+    metadata:
+      labels:
+        app: orders-svc-022
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-022:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-025
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-025
+  template:
+    metadata:
+      labels:
+        app: orders-svc-025
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-025:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-028
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-028
+  template:
+    metadata:
+      labels:
+        app: orders-svc-028
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-028:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-031
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-031
+  template:
+    metadata:
+      labels:
+        app: orders-svc-031
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-031:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-034
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-034
+  template:
+    metadata:
+      labels:
+        app: orders-svc-034
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-034:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-037
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-037
+  template:
+    metadata:
+      labels:
+        app: orders-svc-037
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-037:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-040
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-040
+  template:
+    metadata:
+      labels:
+        app: orders-svc-040
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-040:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-043
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-043
+  template:
+    metadata:
+      labels:
+        app: orders-svc-043
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-043:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-046
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-046
+  template:
+    metadata:
+      labels:
+        app: orders-svc-046
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-046:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-049
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-049
+  template:
+    metadata:
+      labels:
+        app: orders-svc-049
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-049:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-052
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-052
+  template:
+    metadata:
+      labels:
+        app: orders-svc-052
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-052:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-055
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-055
+  template:
+    metadata:
+      labels:
+        app: orders-svc-055
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-055:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-058
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-058
+  template:
+    metadata:
+      labels:
+        app: orders-svc-058
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-058:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-061
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-061
+  template:
+    metadata:
+      labels:
+        app: orders-svc-061
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-061:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-svc-064
+  namespace: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-svc-064
+  template:
+    metadata:
+      labels:
+        app: orders-svc-064
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/orders-svc-064:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+

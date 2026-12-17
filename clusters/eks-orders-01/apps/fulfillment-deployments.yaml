@@ -1,0 +1,546 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-002
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-002
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-002
+    spec:
+      serviceAccountName: fulfillment-svc-02
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-002:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-005
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-005
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-005
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-005:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-008
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-008
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-008
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-008:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-011
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-011
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-011
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/shared/auth-proxy:1.9.4
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-014
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-014
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-014
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-014:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-017
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-017
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-017
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-017:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-020
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-020
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-020
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-020:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-023
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-023
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-023
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-023:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-026
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-026
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-026
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-026:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-029
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-029
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-029
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-029:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-032
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-032
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-032
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-032:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-035
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-035
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-035
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-035:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-038
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-038
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-038
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-038:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-041
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-041
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-041
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-041@sha256:587fcd3b98752fc8a810d3173082760bdead0c6c2b750a1e0b9dcb5fb721cd25
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-044
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-044
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-044
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-044:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-047
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-047
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-047
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-047:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-050
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-050
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-050
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-050:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-053
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-053
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-053
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-053:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-056
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-056
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-056
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-056:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-059
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-059
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-059
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-059:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fulfillment-svc-062
+  namespace: fulfillment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fulfillment-svc-062
+  template:
+    metadata:
+      labels:
+        app: fulfillment-svc-062
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-orders-01/fulfillment-svc-062:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+

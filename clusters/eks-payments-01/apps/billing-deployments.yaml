@@ -1,0 +1,572 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: invoice-worker
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: invoice-worker
+  template:
+    metadata:
+      labels:
+        app: invoice-worker
+    spec:
+      serviceAccountName: invoice-worker
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/invoice-worker:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-005
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-005
+  template:
+    metadata:
+      labels:
+        app: billing-svc-005
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-005:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-008
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-008
+  template:
+    metadata:
+      labels:
+        app: billing-svc-008
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-008:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-011
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-011
+  template:
+    metadata:
+      labels:
+        app: billing-svc-011
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/shared/auth-proxy:1.9.4
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-014
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-014
+  template:
+    metadata:
+      labels:
+        app: billing-svc-014
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-014:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-017
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-017
+  template:
+    metadata:
+      labels:
+        app: billing-svc-017
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-017:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-020
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-020
+  template:
+    metadata:
+      labels:
+        app: billing-svc-020
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-020:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-023
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-023
+  template:
+    metadata:
+      labels:
+        app: billing-svc-023
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-023:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-026
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-026
+  template:
+    metadata:
+      labels:
+        app: billing-svc-026
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-026:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-029
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-029
+  template:
+    metadata:
+      labels:
+        app: billing-svc-029
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-029:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-032
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-032
+  template:
+    metadata:
+      labels:
+        app: billing-svc-032
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-032:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-035
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-035
+  template:
+    metadata:
+      labels:
+        app: billing-svc-035
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-035:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-038
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-038
+  template:
+    metadata:
+      labels:
+        app: billing-svc-038
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-038:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-041
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-041
+  template:
+    metadata:
+      labels:
+        app: billing-svc-041
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-041:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-044
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-044
+  template:
+    metadata:
+      labels:
+        app: billing-svc-044
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-044:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-047
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-047
+  template:
+    metadata:
+      labels:
+        app: billing-svc-047
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-047:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-050
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-050
+  template:
+    metadata:
+      labels:
+        app: billing-svc-050
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-050:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-053
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-053
+  template:
+    metadata:
+      labels:
+        app: billing-svc-053
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-053:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-056
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-056
+  template:
+    metadata:
+      labels:
+        app: billing-svc-056
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-056:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-059
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-059
+  template:
+    metadata:
+      labels:
+        app: billing-svc-059
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-059:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-062
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-062
+  template:
+    metadata:
+      labels:
+        app: billing-svc-062
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-062:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-svc-065
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-svc-065
+  template:
+    metadata:
+      labels:
+        app: billing-svc-065
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-payments-01/billing-svc-065:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+

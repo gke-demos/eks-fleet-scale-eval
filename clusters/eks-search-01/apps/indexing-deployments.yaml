@@ -1,0 +1,573 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: doc-ingester
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: doc-ingester
+  template:
+    metadata:
+      labels:
+        app: doc-ingester
+    spec:
+      serviceAccountName: doc-ingester
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/doc-ingester:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-002
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-002
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-002
+    spec:
+      serviceAccountName: indexing-svc-02
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-002:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-005
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-005
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-005
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-005:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-008
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-008
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-008
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-008:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-011
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-011
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-011
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-011:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-014
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-014
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-014
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-014:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-017
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-017
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-017
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-017:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-020
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-020
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-020
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-020:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-023
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-023
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-023
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-023:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-026
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-026
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-026
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-026:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-029
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-029
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-029
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-029:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-032
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-032
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-032
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-032:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-035
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-035
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-035
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-035:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-038
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-038
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-038
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-038:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-041
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-041
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-041
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-041:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-044
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-044
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-044
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-044:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-047
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-047
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-047
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-047:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-050
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-050
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-050
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-050:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-053
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-053
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-053
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-053:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-056
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-056
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-056
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-056:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-059
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-059
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-059
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-059:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indexing-svc-062
+  namespace: indexing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: indexing-svc-062
+  template:
+    metadata:
+      labels:
+        app: indexing-svc-062
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-search-01/indexing-svc-062:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+

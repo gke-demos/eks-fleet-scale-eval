@@ -1,0 +1,547 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: token-issuer
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: token-issuer
+  template:
+    metadata:
+      labels:
+        app: token-issuer
+    spec:
+      serviceAccountName: token-issuer
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/token-issuer:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-004
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-004
+  template:
+    metadata:
+      labels:
+        app: identity-svc-004
+    spec:
+      serviceAccountName: identity-svc-04
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-004:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-007
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-007
+  template:
+    metadata:
+      labels:
+        app: identity-svc-007
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-007:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-010
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-010
+  template:
+    metadata:
+      labels:
+        app: identity-svc-010
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-010:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-013
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-013
+  template:
+    metadata:
+      labels:
+        app: identity-svc-013
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-013:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-016
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-016
+  template:
+    metadata:
+      labels:
+        app: identity-svc-016
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-016:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-019
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-019
+  template:
+    metadata:
+      labels:
+        app: identity-svc-019
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-019:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-022
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-022
+  template:
+    metadata:
+      labels:
+        app: identity-svc-022
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-022:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-025
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-025
+  template:
+    metadata:
+      labels:
+        app: identity-svc-025
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-025:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-028
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-028
+  template:
+    metadata:
+      labels:
+        app: identity-svc-028
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-028:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-031
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-031
+  template:
+    metadata:
+      labels:
+        app: identity-svc-031
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-031:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-034
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-034
+  template:
+    metadata:
+      labels:
+        app: identity-svc-034
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-034:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-037
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-037
+  template:
+    metadata:
+      labels:
+        app: identity-svc-037
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-037:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-040
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-040
+  template:
+    metadata:
+      labels:
+        app: identity-svc-040
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-040:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-043
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-043
+  template:
+    metadata:
+      labels:
+        app: identity-svc-043
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-043:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-046
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-046
+  template:
+    metadata:
+      labels:
+        app: identity-svc-046
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-046:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-049
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-049
+  template:
+    metadata:
+      labels:
+        app: identity-svc-049
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-049:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-052
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-052
+  template:
+    metadata:
+      labels:
+        app: identity-svc-052
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-052:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-055
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-055
+  template:
+    metadata:
+      labels:
+        app: identity-svc-055
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-055:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-058
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-058
+  template:
+    metadata:
+      labels:
+        app: identity-svc-058
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-058:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identity-svc-061
+  namespace: identity
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: identity-svc-061
+  template:
+    metadata:
+      labels:
+        app: identity-svc-061
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/identity-svc-061:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+

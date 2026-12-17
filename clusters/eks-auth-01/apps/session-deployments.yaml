@@ -1,0 +1,546 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-002
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-002
+  template:
+    metadata:
+      labels:
+        app: session-svc-002
+    spec:
+      serviceAccountName: session-svc-02
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-002:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-005
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-005
+  template:
+    metadata:
+      labels:
+        app: session-svc-005
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-005@sha256:26385c6b1b0741e4ea0ba5bf417929602b2f50275d3950fc289cfdd5500d183f
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-008
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-008
+  template:
+    metadata:
+      labels:
+        app: session-svc-008
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-008:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-011
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-011
+  template:
+    metadata:
+      labels:
+        app: session-svc-011
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-011:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-014
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-014
+  template:
+    metadata:
+      labels:
+        app: session-svc-014
+    spec:
+      containers:
+        - name: app
+          image: 222222222222.dkr.ecr.us-east-1.amazonaws.com/partner/geoip-enricher:3.0.1
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-017
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-017
+  template:
+    metadata:
+      labels:
+        app: session-svc-017
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-017:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-020
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-020
+  template:
+    metadata:
+      labels:
+        app: session-svc-020
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-020:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-023
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-023
+  template:
+    metadata:
+      labels:
+        app: session-svc-023
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-023:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-026
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-026
+  template:
+    metadata:
+      labels:
+        app: session-svc-026
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-026:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-029
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-029
+  template:
+    metadata:
+      labels:
+        app: session-svc-029
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-029:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-032
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-032
+  template:
+    metadata:
+      labels:
+        app: session-svc-032
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-032:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-035
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-035
+  template:
+    metadata:
+      labels:
+        app: session-svc-035
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-035:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-038
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-038
+  template:
+    metadata:
+      labels:
+        app: session-svc-038
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-038:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-041
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-041
+  template:
+    metadata:
+      labels:
+        app: session-svc-041
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-041:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-044
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-044
+  template:
+    metadata:
+      labels:
+        app: session-svc-044
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-044:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-047
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-047
+  template:
+    metadata:
+      labels:
+        app: session-svc-047
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-047:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-050
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-050
+  template:
+    metadata:
+      labels:
+        app: session-svc-050
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-050:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-053
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-053
+  template:
+    metadata:
+      labels:
+        app: session-svc-053
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-053:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-056
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-056
+  template:
+    metadata:
+      labels:
+        app: session-svc-056
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-056:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-059
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-059
+  template:
+    metadata:
+      labels:
+        app: session-svc-059
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-059:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: session-svc-062
+  namespace: session
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: session-svc-062
+  template:
+    metadata:
+      labels:
+        app: session-svc-062
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-auth-01/session-svc-062:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+

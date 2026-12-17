@@ -1,0 +1,573 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: media-sync
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: media-sync
+  template:
+    metadata:
+      labels:
+        app: media-sync
+    spec:
+      serviceAccountName: media-sync
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/media-sync:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-004
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-004
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-004
+    spec:
+      serviceAccountName: catalog-svc-04
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-004:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-007
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-007
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-007
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-007:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-010
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-010
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-010
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-010:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-013
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-013
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-013
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-013:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-016
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-016
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-016
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-016:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-019
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-019
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-019
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-019:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-022
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-022
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-022
+    spec:
+      containers:
+        - name: app
+          image: 222222222222.dkr.ecr.us-east-1.amazonaws.com/partner/pricing-feed:1.4.2
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-025
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-025
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-025
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-025:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-028
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-028
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-028
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-028:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-031
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-031
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-031
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-031:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-034
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-034
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-034
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-034:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-037
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-037
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-037
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-037:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-040
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-040
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-040
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-040:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-043
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-043
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-043
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-043:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-046
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-046
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-046
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-046:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-049
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-049
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-049
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-049:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-052
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-052
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-052
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-052:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-055
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-055
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-055
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-055:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-058
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-058
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-058
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-058:1.4.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-061
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-061
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-061
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-061:1.7.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-svc-064
+  namespace: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-svc-064
+  template:
+    metadata:
+      labels:
+        app: catalog-svc-064
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-catalog-01/catalog-svc-064:1.1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+

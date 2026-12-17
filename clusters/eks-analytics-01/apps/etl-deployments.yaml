@@ -1,0 +1,546 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-002
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-002
+  template:
+    metadata:
+      labels:
+        app: etl-svc-002
+    spec:
+      serviceAccountName: etl-svc-02
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-002:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-005
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-005
+  template:
+    metadata:
+      labels:
+        app: etl-svc-005
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-005:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-008
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-008
+  template:
+    metadata:
+      labels:
+        app: etl-svc-008
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-008:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-011
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-011
+  template:
+    metadata:
+      labels:
+        app: etl-svc-011
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-011:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-014
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-014
+  template:
+    metadata:
+      labels:
+        app: etl-svc-014
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-014:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-017
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-017
+  template:
+    metadata:
+      labels:
+        app: etl-svc-017
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-017:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-020
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-020
+  template:
+    metadata:
+      labels:
+        app: etl-svc-020
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-020:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-023
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-023
+  template:
+    metadata:
+      labels:
+        app: etl-svc-023
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-023:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-026
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-026
+  template:
+    metadata:
+      labels:
+        app: etl-svc-026
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-026:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-029
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-029
+  template:
+    metadata:
+      labels:
+        app: etl-svc-029
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-029:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-032
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-032
+  template:
+    metadata:
+      labels:
+        app: etl-svc-032
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-032:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-035
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-035
+  template:
+    metadata:
+      labels:
+        app: etl-svc-035
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-035:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-038
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-038
+  template:
+    metadata:
+      labels:
+        app: etl-svc-038
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-038:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-041
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-041
+  template:
+    metadata:
+      labels:
+        app: etl-svc-041
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-041:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-044
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-044
+  template:
+    metadata:
+      labels:
+        app: etl-svc-044
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-044:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-047
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-047
+  template:
+    metadata:
+      labels:
+        app: etl-svc-047
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-047:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-050
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-050
+  template:
+    metadata:
+      labels:
+        app: etl-svc-050
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-050:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-053
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-053
+  template:
+    metadata:
+      labels:
+        app: etl-svc-053
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-053:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-056
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-056
+  template:
+    metadata:
+      labels:
+        app: etl-svc-056
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-056:1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-059
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-059
+  template:
+    metadata:
+      labels:
+        app: etl-svc-059
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-059:1.5.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl-svc-062
+  namespace: etl
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etl-svc-062
+  template:
+    metadata:
+      labels:
+        app: etl-svc-062
+    spec:
+      containers:
+        - name: app
+          image: 111111111111.dkr.ecr.us-east-1.amazonaws.com/eks-analytics-01/etl-svc-062:1.8.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+

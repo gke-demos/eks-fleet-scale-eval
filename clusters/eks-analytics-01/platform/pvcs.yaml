@@ -1,0 +1,107 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: analytics-data-01
+  namespace: analytics
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: gp3
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: etl-data-02
+  namespace: etl
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: gp3
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ml-features-data-03
+  namespace: ml-features
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: gp3
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: analytics-data-04
+  namespace: analytics
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: gp3
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: analytics-shared-efs
+  namespace: analytics
+spec:
+  accessModes: [ReadWriteMany]
+  storageClassName: efs-sc
+  resources:
+    requests:
+      storage: 250Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: analytics-premium-01
+  namespace: analytics
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: analytics-gp3-retain
+  resources:
+    requests:
+      storage: 200Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: etl-premium-02
+  namespace: etl
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: analytics-gp3-retain
+  resources:
+    requests:
+      storage: 200Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ml-features-premium-03
+  namespace: ml-features
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: analytics-gp3-retain
+  resources:
+    requests:
+      storage: 200Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: analytics-premium-04
+  namespace: analytics
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: analytics-gp3-retain
+  resources:
+    requests:
+      storage: 200Gi
